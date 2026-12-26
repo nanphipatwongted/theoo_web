@@ -1,34 +1,51 @@
-// One-off script to pre-render the icon/apple-icon/OG image as static PNGs
-// for the Astro migration (Next.js's next/og ImageResponse route convention
-// has no direct Astro equivalent, and these images are fully static anyway).
+// Run from the project root after changing the logo or hero photo.
+import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
-import { mkdir } from "node:fs/promises";
 
-const BG = "#5F5143";
 const FG = "#F6F4F0";
 
-await mkdir("public", { recursive: true });
+// The wordmark in the 1000px artwork is centered at (499, 465).
+// Leave extra space for launchers that crop to a circle or squircle.
+for (const [name, size, crop] of [
+  ["icon", 128, 700],
+  ["apple-icon", 180, 780],
+  ["pwa-192", 192, 780],
+  ["pwa-512", 512, 780],
+  ["pwa-maskable", 512, 880],
+]) {
+  const image = sharp("public/logo.png")
+    .extract({ left: 499 - crop / 2, top: 465 - crop / 2, width: crop, height: crop })
+    .resize(size, size);
 
-function wordmarkSvg(size, fontSize, letterSpacing) {
-  return Buffer.from(`
-    <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
-      <rect width="${size}" height="${size}" fill="${BG}"/>
-      <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle"
-        font-family="Arial, sans-serif" font-weight="700" font-size="${fontSize}"
-        letter-spacing="${letterSpacing}" fill="${FG}">theoo</text>
-    </svg>
-  `);
+  if (name === "icon") {
+    const mask = Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32"><rect width="32" height="32" rx="10"/></svg>',
+    );
+    image.ensureAlpha().composite([{ input: mask, blend: "dest-in" }]);
+  } else {
+    image.removeAlpha();
+  }
+  await image.png()
+    .toFile(`public/${name}.png`);
 }
 
-await sharp(wordmarkSvg(32, 13, -1)).png().toFile("public/icon.png");
-await sharp(wordmarkSvg(180, 62, -4.5)).png().toFile("public/apple-icon.png");
-console.log("icon.png + apple-icon.png done");
+// A single PNG-backed ICO for browsers that request /favicon.ico directly.
+const favicon = await sharp("public/icon.png").resize(32).png().toBuffer();
+const header = Buffer.alloc(22);
+header.writeUInt16LE(1, 2); // ICO
+header.writeUInt16LE(1, 4); // one image
+header[6] = header[7] = 32;
+header.writeUInt16LE(1, 10); // planes
+header.writeUInt16LE(32, 12); // RGBA
+header.writeUInt32LE(favicon.length, 14);
+header.writeUInt32LE(header.length, 18);
+await writeFile("public/favicon.ico", Buffer.concat([header, favicon]));
 
 // --- OG image: hero photo + gradient + wordmark + tagline ---
 const W = 1200;
 const H = 630;
 
-const hero = await sharp("public/images/19.jpg")
+const hero = await sharp("public/images/gloss-portrait.png")
   .resize(W, H, { fit: "cover" })
   .toBuffer();
 

@@ -61,7 +61,11 @@ const ogImageURL = new URL("/og-image.png", SITE_URL);
     <meta name="twitter:image" content={ogImageURL} />
 
     <!-- Icons -->
-    <link rel="icon" href="/icon.png" type="image/png" sizes="32x32" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#C7CBC7" />
+    <meta name="apple-mobile-web-app-title" content="theoo" />
+    <link rel="icon" href="/favicon.ico?v=theoo-rounded-128" type="image/x-icon" />
+    <link rel="icon" href="/icon.png?v=theoo-rounded-128" type="image/png" sizes="128x128" />
     <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" />
 
     <!-- Google Search Console -->
@@ -88,10 +92,7 @@ const ogImageURL = new URL("/og-image.png", SITE_URL);
         .querySelectorAll(".editorial-reveal, .reveal-image")
         .forEach((el) => observer.observe(el));
 
-      // Apple-style hero parallax: as the hero scrolls out of view, the
-      // background drifts and the headline/CTA lift and fade — driven by
-      // a single --hero-progress custom property (0 = top, 1 = scrolled
-      // past the hero's own height).
+      // Lift and fade the hero text as the section scrolls away.
       const hero = document.getElementById("product");
       if (hero) {
         const updateHeroProgress = () => {
@@ -134,8 +135,8 @@ const ogImageURL = new URL("/og-image.png", SITE_URL);
         link.addEventListener("click", onNavLinkClick),
       );
 
-      const ACTIVE_CLASSES = ["text-primary", "border-primary"];
-      const INACTIVE_CLASSES = ["text-on-surface/80", "border-transparent"];
+      const ACTIVE_CLASSES = ["border-on-surface"];
+      const INACTIVE_CLASSES = ["border-transparent"];
       const setActiveLink = (id: string | null) => {
         navLinks.forEach((link) => {
           const isMatch = id !== null && link.getAttribute("href") === `#${id}`;

@@ -43,11 +43,11 @@ const PRICE = "฿299";
 const NET_WEIGHT = "4.5g";
 
 const SHADES = [
-  { id: "101", name: "Pomelo" },
-  { id: "102", name: "Teddy" },
-  { id: "103", name: "Misty" },
-  { id: "104", name: "Brick" },
-  { id: "105", name: "Rosewood" },
+  { id: "101", name: "Pomelo", hoverImage: "hover-101.jpg", hoverX: "0%" },
+  { id: "102", name: "Teddy", hoverImage: "hover-102.jpg", hoverX: "40%" },
+  { id: "103", name: "Misty", hoverImage: "hover-103.jpg", hoverX: "32%" },
+  { id: "104", name: "Brick", hoverImage: "hover-104.png", hoverX: "29%" },
+  { id: "105", name: "Rosewood", hoverImage: "hover-105.jpg", hoverX: "43%" },
 ];
 
 const HERO_INGREDIENTS = [
@@ -82,7 +82,7 @@ const PRODUCT_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "theoo The Mood Lip Gloss",
-  image: ["https://theoo-web.vercel.app/images/19.jpg"],
+  image: ["https://theoo-web.vercel.app/images/mood-gloss.webp"],
   description:
     "A creamy, buildable-color lip gloss that nourishes and hydrates in one swipe. Available in 5 shades.",
   brand: { "@type": "Brand", name: "theoo" },
@@ -104,49 +104,49 @@ const PRODUCT_JSON_LD = {
 
   <!-- TopNavBar -->
   <nav class="fixed top-0 w-full z-50 nav-glass transition-transform duration-500">
-    <div class="flex justify-between items-center w-full px-margin-desktop py-6 max-w-[1440px] mx-auto">
-      <div class="font-headline-lg text-headline-lg tracking-[-0.094em] text-on-surface">
-        theoo
-      </div>
-      <div class="hidden md:flex items-center gap-8">
+    <div class="flex justify-between items-center w-full px-4 lg:px-margin-desktop py-6 max-w-[1440px] mx-auto">
+      <a href="#product" class="brand-logo">
+        <img src="/logo.png" width="1000" height="1000" alt="theoo" />
+      </a>
+      <div class="hidden md:flex items-center gap-4 xl:gap-8">
         <a
           data-nav-link
-          class="font-label-md text-label-md text-on-surface/80 hover:text-on-surface transition-colors pb-1 border-b border-transparent"
+          class="font-label-md text-label-md text-on-surface hover:border-on-surface transition-colors pb-1 border-b border-transparent"
           href="#product"
         >
           Product
         </a>
         <a
           data-nav-link
-          class="font-label-md text-label-md text-on-surface/80 hover:text-on-surface transition-colors pb-1 border-b border-transparent"
+          class="font-label-md text-label-md text-on-surface hover:border-on-surface transition-colors pb-1 border-b border-transparent"
           href="#philosophy"
         >
           Philosophy
         </a>
         <a
           data-nav-link
-          class="font-label-md text-label-md text-on-surface/80 hover:text-on-surface transition-colors pb-1 border-b border-transparent"
+          class="font-label-md text-label-md text-on-surface hover:border-on-surface transition-colors pb-1 border-b border-transparent"
           href="#ingredients"
         >
           Ingredients
         </a>
         <a
           data-nav-link
-          class="font-label-md text-label-md text-on-surface/80 hover:text-on-surface transition-colors pb-1 border-b border-transparent"
+          class="font-label-md text-label-md text-on-surface hover:border-on-surface transition-colors pb-1 border-b border-transparent"
           href="#collection"
         >
           Collection
         </a>
         <a
           data-nav-link
-          class="font-label-md text-label-md text-on-surface/80 hover:text-on-surface transition-colors pb-1 border-b border-transparent"
+          class="font-label-md text-label-md text-on-surface hover:border-on-surface transition-colors pb-1 border-b border-transparent"
           href="#shades"
         >
           Shades
         </a>
         <a
           data-nav-link
-          class="font-label-md text-label-md text-on-surface/80 hover:text-on-surface transition-colors pb-1 border-b border-transparent"
+          class="font-label-md text-label-md text-on-surface hover:border-on-surface transition-colors pb-1 border-b border-transparent"
           href="#try-on"
         >
           Try It On
@@ -156,13 +156,13 @@ const PRODUCT_JSON_LD = {
         </a>
         <a
           data-nav-link
-          class="font-label-md text-label-md text-on-surface/80 hover:text-on-surface transition-colors pb-1 border-b border-transparent"
+          class="font-label-md text-label-md text-on-surface hover:border-on-surface transition-colors pb-1 border-b border-transparent"
           href="#buy"
         >
           Buy
         </a>
       </div>
-      <div class="flex items-center gap-6">
+      <div class="flex items-center gap-3 lg:gap-6">
         <PageSearch client:load />
         <a
           href={SHOPEE_URL}
@@ -179,27 +179,29 @@ const PRODUCT_JSON_LD = {
   <!-- Hero Section -->
   <header
     id="product"
-    class="scroll-mt-24 relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden"
+    class="scroll-mt-24 relative mx-auto max-w-[1280px] pt-[84px] grid md:grid-cols-2 items-center overflow-hidden"
   >
-    <div class="hero-parallax z-0">
+    <div class="relative aspect-[4/5] w-full overflow-hidden md:order-last">
       <img
-        src="/images/hero.jpg"
-        alt="theoo Mood Lip Gloss"
-        class="absolute inset-0 w-full h-full object-cover hero-zoom blur-[10px]"
+        src="/images/gloss-portrait.png"
+        alt="Close-up of soft pink lips with a glossy finish"
+        width="1080"
+        height="1350"
+        fetchpriority="high"
+        class="absolute left-0 top-1/2 w-[170%] max-w-none -translate-y-1/2"
       />
-      <div class="absolute inset-0 bg-black/5"></div>
     </div>
-    <div class="hero-content relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl">
-      <h1 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-4 uppercase tracking-widest drop-shadow-sm text-white">
+    <div class="hero-content text-center px-margin-mobile lg:px-margin-desktop pt-10 pb-20 md:py-20">
+      <h1 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-4 uppercase tracking-widest text-dark-accent">
         The Mood Lip Gloss
       </h1>
-      <p class="font-body-lg text-body-sm md:text-body-lg text-white mb-8 max-w-lg mx-auto tracking-wide font-medium">
+      <p class="font-body-lg text-body-sm md:text-body-lg text-on-surface mb-8 max-w-lg mx-auto tracking-wide font-medium">
         Nourishment and color, together in one swipe.
       </p>
       <div class="flex flex-col md:flex-row gap-4 justify-center">
         <a
           href="#try-on"
-          class="w-1/2 md:w-auto mx-auto md:mx-0 px-10 py-4 bg-primary text-white font-label-md text-label-md tracking-widest uppercase hover:bg-dark-accent transition-all duration-500 shadow-xl text-center"
+          class="w-fit mx-auto md:mx-0 px-10 py-4 bg-primary text-on-surface hover:text-white font-label-md text-label-md tracking-widest uppercase hover:bg-dark-accent transition-all duration-500 shadow-xl text-center"
         >
           Explore Shades
         </a>
@@ -208,19 +210,56 @@ const PRODUCT_JSON_LD = {
     <a
       href="#buy"
       aria-label="Scroll to Where to Buy"
-      class="absolute bottom-10 left-1/2 -translate-x-1/2 text-primary animate-bounce hover:opacity-70 transition-opacity"
+      class="absolute bottom-5 left-1/2 md:left-1/4 -translate-x-1/2 text-on-surface animate-bounce hover:opacity-70 transition-opacity"
     >
       <ChevronDown className="w-6 h-6" />
     </a>
   </header>
 
+  <div class="w-full py-6 md:py-stack-lg">
+    <div class="grid w-full grid-cols-1 lg:grid-cols-3 items-start gap-2">
+      <div class="relative w-full reveal-image aspect-[4/5] overflow-hidden">
+        <img
+          src="/images/natural-glow.webp"
+          alt="A natural glow for everyday wear"
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+        />
+      </div>
+      <div class="relative w-full reveal-image aspect-[4/5] overflow-hidden mt-8 md:mt-16">
+        <img
+          src="/images/mood-shade-guide.png"
+          alt="The Mood Lip Gloss in Pomelo, Teddy, Misty, Brick and Rosewood"
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+        />
+      </div>
+      <div class="relative w-full reveal-image aspect-[4/5] overflow-hidden">
+        <img
+          src="/images/sky-gloss.webp"
+          alt="The Mood Lip Gloss against a blue sky with clouds"
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+        />
+      </div>
+    </div>
+  </div>
+
   <!-- Philosophy & Narrative Section -->
   <section
     id="philosophy"
-    class="scroll-mt-24 py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-low"
+    class="scroll-mt-24 py-stack-lg px-margin-mobile md:px-margin-desktop bg-background"
   >
     <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
-      <div class="md:col-span-5 editorial-reveal">
+      <img
+        src="/images/pure-care.jpg"
+        alt="Five shades of theoo Mood Lip Gloss lined up side by side"
+        width="1080"
+        height="1350"
+        loading="lazy"
+        class="md:col-span-6 w-full h-auto reveal-image"
+      />
+      <div class="md:col-span-5 md:col-start-8 editorial-reveal">
         <h2 class="font-headline-lg text-headline-lg mb-stack-sm text-dark-accent">
           Pure care by nature
         </h2>
@@ -244,29 +283,11 @@ const PRODUCT_JSON_LD = {
           Our Transparency Report
         </button>
       </div>
-      <div class="md:col-span-7 grid grid-cols-2 gap-4 editorial-reveal" style="transition-delay: 200ms">
-        <div class="relative reveal-image aspect-[4/5] shadow-sm overflow-hidden">
-          <img
-            src="/images/pure_forest.jpg"
-            alt="theoo skincare texture"
-            loading="lazy"
-            class="absolute inset-0 w-full h-full object-cover"
-          />
-        </div>
-        <div class="relative reveal-image aspect-[4/5] shadow-sm overflow-hidden mt-12">
-          <img
-            src="/images/pure_water.jpg"
-            alt="theoo product detail"
-            loading="lazy"
-            class="absolute inset-0 w-full h-full object-cover"
-          />
-        </div>
-      </div>
     </div>
   </section>
 
   <!-- Key Benefits Section -->
-  <section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-lowest">
+  <section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-background">
     <div class="max-w-[1440px] mx-auto">
       <div class="text-center mb-16 editorial-reveal">
         <h2 class="font-headline-lg text-headline-lg text-dark-accent mb-2">
@@ -278,7 +299,7 @@ const PRODUCT_JSON_LD = {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center editorial-reveal">
         <div class="flex flex-col items-center">
-          <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-6 text-primary">
+          <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-6 text-on-secondary-container">
             <Droplet className="w-7 h-7" />
           </div>
           <h3 class="font-headline-md text-headline-md mb-3">Creamy &amp; Comfortable</h3>
@@ -288,7 +309,7 @@ const PRODUCT_JSON_LD = {
           </p>
         </div>
         <div class="flex flex-col items-center">
-          <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-6 text-primary">
+          <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-6 text-on-secondary-container">
             <Sparkles className="w-7 h-7" />
           </div>
           <h3 class="font-headline-md text-headline-md mb-3">Buildable Color Payoff</h3>
@@ -298,7 +319,7 @@ const PRODUCT_JSON_LD = {
           </p>
         </div>
         <div class="flex flex-col items-center">
-          <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-6 text-primary">
+          <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center mb-6 text-on-secondary-container">
             <Heart className="w-7 h-7" />
           </div>
           <h3 class="font-headline-md text-headline-md mb-3">Plump, Healthy Glow</h3>
@@ -314,7 +335,7 @@ const PRODUCT_JSON_LD = {
   <!-- Ingredient Spotlight -->
   <section
     id="ingredients"
-    class="scroll-mt-24 py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-low"
+    class="scroll-mt-24 py-stack-lg px-margin-mobile md:px-margin-desktop bg-background"
   >
     <div class="max-w-[1440px] mx-auto">
       <div class="text-center mb-16 editorial-reveal">
@@ -324,17 +345,17 @@ const PRODUCT_JSON_LD = {
         <h2 class="font-headline-lg text-headline-lg text-dark-accent">Hero Ingredients</h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 editorial-reveal">
-        <div class="relative reveal-image aspect-square bg-surface-container overflow-hidden sm:col-span-2 lg:col-span-1">
+        <div class="relative reveal-image aspect-[4/5] bg-surface-container overflow-hidden sm:col-span-2 lg:col-span-1">
           <img
-            src="/images/5.jpg"
-            alt="Lip gloss swatches"
+            src="/images/gloss-palette.webp"
+            alt="Five glossy swatches from Pomelo to Rosewood"
             loading="lazy"
             class="absolute inset-0 w-full h-full object-cover"
           />
         </div>
         {HERO_INGREDIENTS.map((ingredient) => (
-          <div class="bg-surface-container-lowest p-6 md:p-8 flex flex-col">
-            <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary mb-4">
+          <div class="bg-card p-6 md:p-8 flex flex-col">
+            <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-secondary-container mb-4">
               <ingredient.icon className="w-6 h-6" />
             </div>
             <h4 class="font-headline-md text-headline-md uppercase mb-3">{ingredient.name}</h4>
@@ -391,7 +412,8 @@ const PRODUCT_JSON_LD = {
                 class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
               />
               <img
-                src={`/images/swatch${shade.id}.PNG`}
+                src={`/images/${shade.hoverImage}`}
+                style={{ objectPosition: shade.hoverX }}
                 alt={`${shade.name} swatch`}
                 loading="lazy"
                 class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -417,7 +439,7 @@ const PRODUCT_JSON_LD = {
   <!-- Shades Palette -->
   <section
     id="shades"
-    class="scroll-mt-24 py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-lowest overflow-hidden"
+    class="scroll-mt-24 py-stack-lg px-margin-mobile md:px-margin-desktop bg-background overflow-hidden"
   >
     <div class="max-w-[1440px] mx-auto">
       <div class="text-center mb-16 editorial-reveal">
@@ -456,7 +478,7 @@ const PRODUCT_JSON_LD = {
   <!-- Where to Buy Section -->
   <section
     id="buy"
-    class="scroll-mt-24 py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-low overflow-hidden"
+    class="scroll-mt-24 py-stack-lg px-margin-mobile md:px-margin-desktop bg-background overflow-hidden"
   >
     <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
       <div class="editorial-reveal">
@@ -472,7 +494,7 @@ const PRODUCT_JSON_LD = {
               rel="noopener noreferrer"
               class="group flex items-center gap-6"
             >
-              <div class="w-16 h-16 shrink-0 rounded-full bg-surface-container flex items-center justify-center text-primary transition-transform duration-500 group-hover:scale-110">
+              <div class="w-16 h-16 shrink-0 rounded-full bg-surface-container flex items-center justify-center text-on-secondary-container transition-transform duration-500 group-hover:scale-110">
                 <channel.icon className="w-7 h-7" />
               </div>
               <div>
@@ -488,8 +510,8 @@ const PRODUCT_JSON_LD = {
       <div class="editorial-reveal lg:pl-12">
         <div class="relative reveal-image aspect-square">
           <img
-            src="/images/19.jpg"
-            alt="theoo product"
+            src="/images/dewy-beauty.webp"
+            alt="Close-up of glossy pink lips and dewy skin"
             loading="lazy"
             class="absolute inset-0 w-full h-full object-cover shadow-2xl z-10"
           />
@@ -499,50 +521,14 @@ const PRODUCT_JSON_LD = {
     </div>
   </section>
 
-  <!-- Community & Ritual -->
-  <section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-lowest">
-    <div class="max-w-[1440px] mx-auto">
-      <div class="text-center mb-12 editorial-reveal">
-        <h2 class="font-headline-lg text-headline-lg text-dark-accent mb-2">Community &amp; Ritual</h2>
-        <p class="font-label-md text-label-md text-primary tracking-widest uppercase">
-          Shared moments of minimalism
-        </p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter editorial-reveal">
-        <div class="relative reveal-image aspect-[4/5] overflow-hidden">
-          <img
-            src="/images/7.jpg"
-            alt="Lifestyle 1"
-            loading="lazy"
-            class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-          />
-        </div>
-        <div class="relative reveal-image aspect-[4/5] overflow-hidden mt-8 md:mt-16">
-          <img
-            src="/images/lifestyle-2.jpg"
-            alt="Lifestyle 2"
-            loading="lazy"
-            class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-          />
-        </div>
-        <div class="relative reveal-image aspect-[4/5] overflow-hidden">
-          <img
-            src="/images/ingredients.jpg"
-            alt="Lifestyle 3"
-            loading="lazy"
-            class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Footer -->
-  <footer class="bg-surface-dim pt-stack-lg pb-stack-md border-t border-outline-variant">
+  <footer class="bg-primary pt-stack-lg pb-stack-md border-t border-outline-variant">
     <div class="max-w-[1440px] mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-start gap-stack-md">
       <div class="max-w-sm">
-        <div class="font-headline-md text-headline-md text-primary mb-4">theoo</div>
-        <p class="font-body-sm text-body-sm text-on-secondary-container">
+        <a href="#product" class="brand-logo block mb-4">
+          <img src="/logo.png" width="1000" height="1000" alt="theoo" />
+        </a>
+        <p class="font-body-sm text-body-sm text-on-surface">
           Effortless, like you! The Mood Lip Gloss — nourishment and color,
           together in one swipe.
         </p>
@@ -551,25 +537,25 @@ const PRODUCT_JSON_LD = {
         <div class="flex flex-col gap-3">
           <h5 class="font-label-md text-label-md text-dark-accent uppercase">Shop</h5>
           <a
-            class="font-body-sm text-body-sm text-on-secondary-container hover:text-primary hover:underline underline-offset-4 transition-all"
+            class="font-body-sm text-body-sm text-on-surface hover:underline underline-offset-4 transition-all"
             href="#product"
           >
             Product
           </a>
           <a
-            class="font-body-sm text-body-sm text-on-secondary-container hover:text-primary hover:underline underline-offset-4 transition-all"
+            class="font-body-sm text-body-sm text-on-surface hover:underline underline-offset-4 transition-all"
             href="#ingredients"
           >
             Ingredients
           </a>
           <a
-            class="font-body-sm text-body-sm text-on-secondary-container hover:text-primary hover:underline underline-offset-4 transition-all"
+            class="font-body-sm text-body-sm text-on-surface hover:underline underline-offset-4 transition-all"
             href="#collection"
           >
             Collection
           </a>
           <a
-            class="font-body-sm text-body-sm text-on-secondary-container hover:text-primary hover:underline underline-offset-4 transition-all"
+            class="font-body-sm text-body-sm text-on-surface hover:underline underline-offset-4 transition-all"
             href="#shades"
           >
             Shades
@@ -579,7 +565,7 @@ const PRODUCT_JSON_LD = {
           <h5 class="font-label-md text-label-md text-dark-accent uppercase">Connect</h5>
           {CHANNELS.map((channel) => (
             <a
-              class="font-body-sm text-body-sm text-on-secondary-container hover:text-primary hover:underline underline-offset-4 transition-all"
+              class="font-body-sm text-body-sm text-on-surface hover:underline underline-offset-4 transition-all"
               href={channel.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -591,13 +577,13 @@ const PRODUCT_JSON_LD = {
       </div>
     </div>
     <div class="max-w-[1440px] mx-auto px-margin-desktop mt-stack-lg pt-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4">
-      <p class="font-label-md text-label-md text-on-secondary-container">
+      <p class="font-label-md text-label-md text-on-surface">
         © 2026 theoo. Effortless, like you!
       </p>
       <div class="flex gap-6">
         {CHANNELS.map((channel) => (
           <a
-            class="text-on-secondary-container hover:text-primary transition-colors"
+            class="text-on-surface hover:opacity-75 transition-colors"
             href={channel.href}
             target="_blank"
             rel="noopener noreferrer"

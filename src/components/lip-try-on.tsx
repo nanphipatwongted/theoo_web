@@ -214,11 +214,11 @@ export function LipTryOn() {
   return (
     <section
       id="try-on"
-      className="scroll-mt-24 py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-low overflow-hidden"
+      className="scroll-mt-24 py-stack-lg px-margin-mobile md:px-margin-desktop bg-background overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">
         <div className="text-center mb-16 editorial-reveal">
-          <span className="font-label-md text-label-md text-primary uppercase tracking-[0.2em] block mb-2">
+          <span className="font-label-md text-label-md text-on-secondary-container uppercase tracking-[0.2em] block mb-2">
             Try It On
           </span>
           <h2 className="font-headline-lg text-headline-lg text-dark-accent">
@@ -288,9 +288,9 @@ export function LipTryOn() {
           </div>
 
           {/* Right: shade tool */}
-          <div className="flex flex-col justify-between bg-surface-container-lowest p-8 h-full">
+          <div className="flex flex-col justify-between bg-card p-8 h-full">
             <div>
-              <span className="font-label-md text-label-md text-primary uppercase tracking-[0.2em] block mb-2">
+              <span className="font-label-md text-label-md text-on-secondary-container uppercase tracking-[0.2em] block mb-2">
                 Now Wearing
               </span>
               <div className="flex justify-between">
@@ -314,7 +314,7 @@ export function LipTryOn() {
                     aria-label={shade.name}
                     className={`aspect-square rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 ${
                       selected.id === shade.id
-                        ? "ring-2 ring-offset-2 ring-primary"
+                        ? "ring-2 ring-offset-2 ring-on-secondary-container"
                         : ""
                     }`}
                     style={{ backgroundColor: shade.color }}
