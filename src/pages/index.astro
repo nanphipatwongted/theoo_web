@@ -164,14 +164,33 @@ const PRODUCT_JSON_LD = {
       </div>
       <div class="flex items-center gap-3 lg:gap-6">
         <PageSearch client:load />
-        <a
-          href={SHOPEE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hover:opacity-70 transition-opacity duration-300"
-        >
-          <ShoppingBag className="w-6 h-6" />
-        </a>
+        <details id="shop-channels" class="relative">
+          <summary
+            aria-label="Where to Buy"
+            class="flex cursor-pointer list-none p-2 -m-2 hover:opacity-70 [&::-webkit-details-marker]:hidden"
+          >
+            <ShoppingBag className="w-6 h-6" />
+          </summary>
+          <div class="absolute right-0 top-full mt-5 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-primary bg-background p-2 shadow-lg max-h-[calc(100dvh-6rem)] overflow-y-auto">
+            <p class="px-3 pt-3 pb-2 font-heading text-xl font-semibold">Where to Buy</p>
+            {CHANNELS.map((channel) => (
+              <a
+                href={channel.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-3 rounded-xl p-3 hover:bg-card focus-visible:bg-card"
+              >
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-container">
+                  <channel.icon className="size-5" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium">{channel.name}</span>
+                  <span class="block text-xs text-on-surface-variant">{channel.handle}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </details>
       </div>
     </div>
   </nav>

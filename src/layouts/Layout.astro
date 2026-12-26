@@ -109,12 +109,33 @@ const ogImageURL = new URL("/og-image.png", SITE_URL);
       }
 
       const nav = document.querySelector("nav");
+      const shop = document.querySelector<HTMLDetailsElement>("#shop-channels");
+      if (shop) {
+        const closeOutside = (event: Event) => {
+          if (shop.open && event.target instanceof Node && !shop.contains(event.target)) {
+            shop.open = false;
+          }
+        };
+        document.addEventListener("click", closeOutside);
+        document.addEventListener("focusin", closeOutside);
+        shop.addEventListener("click", (event) => {
+          if (event.target instanceof Element && event.target.closest("a")) {
+            shop.open = false;
+          }
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && shop.open) {
+            shop.open = false;
+            shop.querySelector("summary")?.focus();
+          }
+        });
+      }
       let lastScrollTop = 0;
       let suppressHideUntil = 0;
       const onScroll = () => {
         const scrollTop =
           window.pageYOffset || document.documentElement.scrollTop;
-        if (nav && Date.now() > suppressHideUntil) {
+        if (nav && !shop?.open && Date.now() > suppressHideUntil) {
           (nav as HTMLElement).style.transform =
             scrollTop > lastScrollTop && scrollTop > 100
               ? "translateY(-100%)"
