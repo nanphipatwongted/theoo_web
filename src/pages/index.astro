@@ -39,6 +39,13 @@ const CHANNELS = [
   },
 ];
 
+const moodPhotos = [
+  { name: "stars", width: 1086, alt: "Two theoo glosses on sky blue with red stars" },
+  { name: "scoops", width: 1122, alt: "Three lip gloss shades on scoops of peach and pink ice cream" },
+  { name: "cafe", width: 1200, alt: "A theoo box beside a slice of pink and green cake" },
+  { name: "raspberry", width: 1200, alt: "Brick 104 with raspberry ice cream and fresh raspberries" },
+];
+
 const PRICE = "฿299";
 const NET_WEIGHT = "4.5g";
 
@@ -388,6 +395,27 @@ const PRODUCT_JSON_LD = {
       </div>
     </div>
   </section>
+
+  <div class="mx-auto grid max-w-[1600px] grid-cols-2 items-center gap-2 px-3 py-6 md:grid-cols-[1fr_1.55fr_1fr_1.15fr] md:gap-4 md:px-8 md:py-12">
+    {moodPhotos.map(({ name, width, alt }) => (
+      <div class:list={[
+        "reveal-image w-full overflow-hidden",
+        name === "scoops" || name === "raspberry" ? "aspect-[4/5]" : "aspect-[3/4]",
+        name === "stars" && "md:self-start md:mt-6",
+        name === "cafe" && "md:self-end md:mb-6",
+      ]}>
+        <img
+          src={`/images/mood-${name}-large.webp`}
+          srcset={`/images/mood-${name}-small.webp 600w, /images/mood-${name}-large.webp ${width}w`}
+          sizes={name === "scoops" ? "(min-width: 768px) min(33vw, 510px), 50vw" : "(min-width: 768px) min(25vw, 380px), 50vw"}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 hover:scale-105"
+        />
+      </div>
+    ))}
+  </div>
 
   <!-- Product Collection Grid -->
   <section
