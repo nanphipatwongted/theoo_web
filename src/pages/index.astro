@@ -453,7 +453,7 @@ const PRODUCT_JSON_LD = {
           >
             <div class="relative aspect-[2/3] bg-surface-container overflow-hidden mb-4 transition-transform duration-500 group-hover:scale-105">
               <img
-                src={`/images/${shade.id}.png`}
+                src={`/images/studio-${shade.id}.webp${shade.id === "102" ? "?v=milky-peach" : shade.id === "104" ? "?v=orange-tomato" : ""}`}
                 alt={`Shade ${shade.id} - ${shade.name}`}
                 loading="lazy"
                 class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"

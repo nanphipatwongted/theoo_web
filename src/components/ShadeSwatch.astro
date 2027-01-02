@@ -1,10 +1,18 @@
 ---
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
 const SHOPEE_URL = "https://s.shopee.co.th/4qEDJVMei2";
 
 interface Props {
   shade: { id: string; name: string };
 }
 const { shade } = Astro.props;
+const imagePath = `/images/lip-swatch-${shade.id}.webp`;
+const version = createHash("sha256")
+  .update(readFileSync(`public${imagePath}`))
+  .digest("hex")
+  .slice(0, 12);
 ---
 
 <a href={SHOPEE_URL} target="_blank" rel="noopener noreferrer" class="group block">
@@ -12,8 +20,8 @@ const { shade } = Astro.props;
     class="relative w-40 h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 overflow-hidden shadow-xl transition-transform duration-500 group-hover:scale-110 group-hover:z-10"
   >
     <img
-      src={`/images/swatch${shade.id}.PNG`}
-      alt={`${shade.name} swatch`}
+      src={`${imagePath}?v=${version}`}
+      alt={`${shade.name} lip gloss on lips (simulated shade)`}
       loading="lazy"
       class="absolute inset-0 w-full h-full object-cover"
     />
